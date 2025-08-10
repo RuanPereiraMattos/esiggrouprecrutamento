@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pessoa Salario Consolidado</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const pessoa_salario_consolidado = [
+            {
+                pessoa_id: 1,
+                nome_pessoa: "Ruan",
+                nome_cargo: "Programador Junior",
+                salario: 3000
+            }, {
+                pessoa_id: 2,
+                nome_pessoa: "Angelin",
+                nome_cargo: "Tech Lead",
+                salario: 10000
+            }
+        ];
+
+        function Calcular() {
+            alert("Calcular");
+        }
+
+        window.onload = () => {
+            const tbody = document.getElementById("tbody");
+            pessoa_salario_consolidado.forEach(psc => {
+                const tr = document.createElement("tr");
+                const tdPessoaId = document.createElement("td");
+                const tdNomePessoa = document.createElement("td");
+                const tdNomeCargo = document.createElement("td");
+                const tdSalario = document.createElement("td");
+
+                tdPessoaId.innerHTML = psc.pessoa_id;
+                tdNomePessoa.innerHTML = psc.nome_pessoa;
+                tdNomeCargo.innerHTML = psc.nome_cargo;
+                tdSalario.innerHTML = psc.salario;
+
+                tr.appendChild(tdPessoaId);
+                tr.appendChild(tdNomePessoa);
+                tr.appendChild(tdNomeCargo);
+                tr.appendChild(tdSalario);
+
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</head>
+
+<body>
+<table>
+    <thead>
+    <tr>
+        <th colspan="4">Pessoa Salario Consolidado</th>
+    </tr>
+    <tr>
+        <th colspan="4"><button onclick="Calcular()">Calcular</button></th>
+    </tr>
+    <tr>
+        <th>Id Pessoa</th>
+        <th>Nome Pessoa</th>
+        <th>Nome Cargo</th>
+        <th>Salario</th>
+    </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+</table>
+</body>
+
+</html>

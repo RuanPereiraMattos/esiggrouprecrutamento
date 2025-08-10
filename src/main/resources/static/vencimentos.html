@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Esig Group Recrutamento</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        async function pessoas() {
+            try{
+                const response = await fetch("http://localhost:8080/api/v1/vencimento/vencimentos",{
+                    mode:"cors"
+                });
+                if(!response.ok){
+                    throw new Error("HTTP error! status: ", response.status);
+                }
+                const data = await response.json();
+                return data;
+            }catch(error){
+                console.error("Error fetching data: ", error);
+            }
+        }
+        window.addEventListener("load", function(){
+            const th = document.getElementById("th");
+            console.log(new Date());
+            pessoas()
+            .then(data=>{
+                const tbody = document.getElementById('tbody');
+                for (let index = 0; index < data.length; index++) {
+                    console.log("Index ", index, " added");
+                    const vencimento = data[index];
+                    const tr = document.createElement('tr');
+                    const tdId = document.createElement('td');
+                    const tdDescricao = document.createElement('td');
+                    const tdValor = document.createElement('td');
+                    const tdTipo = document.createElement('td');
+                    let id = vencimento.id;
+                    let nome = vencimento.nome;
+                    let descricao = vencimento.descricao;
+                    let valor = vencimento.valor;
+                    let tipo = vencimento.tipo;
+                    tdId.innerHTML = id;
+                    tdDescricao.innerHTML = descricao;
+                    tdValor.innerHTML = valor;
+                    tdTipo.innerHTML = tipo;
+                    tr.appendChild(tdDescricao);
+                    tr.appendChild(tdValor);
+                    tr.appendChild(tdTipo);
+                    tbody.appendChild(tr);
+                }//);
+            })
+            .catch(error=>console.error(error));
+        });
+    </script>
+</head>
+<body>
+<table>
+    <thead id="thead">
+    <tr>
+        <th id="th" colspan="3">Listagem de Vencimentos</th>
+    </tr>
+    <tr>
+        <th>Descrição</th>
+        <th>Valor</th>
+        <th>Tipo</th>
+    </tr>
+    </thead>
+    <tbody id="tbody">
+    </tbody>
+</table>
+</body>
+</html>

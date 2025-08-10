@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listagem de Pessoas</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+
+    let tbody;
+
+    async function solicitarCalculo() {
+        try {
+            const response = await fetch("http://localhost:8080/api/v1/pessoa-salario-consolidado/calcular");
+            if (!response.ok) {
+                throw new Error("HTTP error! status: ", response.status);
+            }
+            const data = await response.text();
+            console.log("Data: ", data);
+            return data;
+        } catch (error) {
+            console.error("Error fetching data: ", error);
+        }
+    }
+    async function visualizarCalculo() {
+        try {
+            const response = await fetch("http://localhost:8080/api/v1/pessoa-salario-consolidado/visualizar");
+            if (!response.ok) {
+                throw new Error("HTTP error! status: ", response.status);
+            }
+            const data = await response.json();
+            console.log("Data: ", data);
+            return data;
+        } catch (error) {
+            console.error("Error fetching data: ", error);
+        }
+    }
+    const pessoa_salario_consolidado = [
+        {
+            pessoa_id: 1,
+            nome_pessoa: "Ruan",
+            nome_cargo: "Programador Junior",
+            salario: 3000
+        }, {
+            pessoa_id: 2,
+            nome_pessoa: "Angelin",
+            nome_cargo: "Tech Lead",
+            salario: 10000
+        }
+    ];
+
+    function Calcular() {
+        solicitarCalculo().then(res => alert(res));
+    }
+
+    function Mostrar() {
+        visualizarCalculo().then(res => {
+            res.forEach(r => {
+
+                const id = r.id;
+                const pessoa_id = r.pessoa_id;
+                const nome_pessoa = r.nome_pessoa;
+                const nome_cargo = r.nome_cargo;
+                const salario = r.salario;
+
+                const tr = document.createElement("tr");
+                const tdPessoaId = document.createElement("td");
+                const tdNomePessoa = document.createElement("td");
+                const tdNomeCargo = document.createElement("td");
+                const tdSalario = document.createElement("td");
+
+                tr.id = id;
+
+                tdPessoaId.innerHTML = pessoa_id;
+                tdNomePessoa.innerHTML = nome_pessoa;
+                tdNomeCargo.innerHTML = nome_cargo;
+                tdSalario.innerHTML = salario;
+
+                tr.appendChild(tdPessoaId);
+                tr.appendChild(tdNomePessoa);
+                tr.appendChild(tdNomeCargo);
+                tr.appendChild(tdSalario);
+
+                tbody.appendChild(tr);
+            });
+        });
+    }
+
+    function Atualizar() {
+        console.log(tbody);
+        while (tbody.firstChild) {
+            tbody.removeChild(tbody.firstChild);
+        }
+        Mostrar();
+    }
+
+    window.onload = () => {
+        tbody = document.getElementById("tbody");
+
+        Mostrar();
+
+    }
+  </script>
+</head>
+
+<body>
+<table>
+  <thead>
+  <tr>
+    <th colspan="4">Listagem de Pessoas</th>
+  </tr>
+  <tr>
+    <th colspan="4"><button onclick="Calcular()">Calcular / Recalcular Salários</button><button
+            onclick="Atualizar()">Atualizar</button></th>
+  </tr>
+  <tr>
+    <th>Id Pessoa</th>
+    <th>Nome Pessoa</th>
+    <th>Nome Cargo</th>
+    <th>Salario</th>
+  </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+</body>
+
+</html>

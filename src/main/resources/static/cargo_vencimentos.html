@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Esig Group Recrutamento</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    async function cargo_vencimentos() {
+        try {
+            const response = await fetch("http://localhost:8080/api/v1/cargo_vencimento/cargo_vencimentos", {
+                mode: "cors"
+            });
+            if (!response.ok) {
+                throw new Error("HTTP error! status: ", response.status);
+            }
+            const data = await response.json();
+            //console.log(data);
+            return data;
+        } catch (error) {
+            console.error("Error fetching data: ", error);
+        }
+    }
+
+    window.addEventListener("load", function () {
+
+        const th = document.getElementById("th");
+        console.log(new Date());
+        const cargos_vencimentos = [];
+        const cargos = [];
+        const vencimentos = [];
+        let is_cargos_vencimentos_done = false;
+        let is_cargos_done = false;
+        let is_vencimentos_done = false;
+        let cargos_count = 0;
+        let vencimentos_count = 0;
+
+        cargo_vencimentos().then(data => {
+
+            const tbody = document.getElementById('tbody');
+
+            data.forEach(d => {
+
+                const id = d.id;
+                const id_cargo = d.id_cargo;
+                const nome_cargo = d.nome_cargo;
+                const id_vencimento = d.id_vencimento;
+                const descricao_vencimento = d.descricao_vencimento;
+                const valor_vencimento = d.valor_vencimento;
+                const tipo_vencimento = d.tipo_vencimento;
+
+                console.log("D: ", d);
+                console.log("Id: ", id);
+                console.log("Id Cargo: ", id_cargo);
+                console.log("Nome Cargo: ", nome_cargo);
+                console.log("Id Vencimento: ", id_vencimento);
+                console.log("Descricao Vencimento: ", descricao_vencimento);
+                console.log("Valor Vencimento: ", valor_vencimento);
+                console.log("Tipo Vencimento: ", tipo_vencimento);
+
+                const tr = document.createElement('tr');
+                const tdId = document.createElement('td');
+                const tdCargoId = document.createElement('td');
+                const tdNomeCargo = document.createElement('td');
+                const tdVencimentoId = document.createElement('td');
+                const tdDescricaoVencimento = document.createElement('td');
+                const tdValorVencimento = document.createElement('td');
+                const tdTipoVencimento = document.createElement('td');
+
+                tdId.innerHTML = id;
+                tdCargoId.innerHTML = id_cargo;
+                tdNomeCargo.innerHTML = nome_cargo;
+                tdVencimentoId.innerHTML = id_vencimento;
+                tdDescricaoVencimento.innerHTML = descricao_vencimento;
+                tdValorVencimento.innerHTML = valor_vencimento;
+                tdTipoVencimento.innerHTML = tipo_vencimento;
+
+                tr.appendChild(tdId);
+                tr.appendChild(tdCargoId);
+                tr.appendChild(tdNomeCargo);
+                tr.appendChild(tdVencimentoId);
+                tr.appendChild(tdDescricaoVencimento);
+                tr.appendChild(tdValorVencimento);
+                tr.appendChild(tdTipoVencimento);
+                tbody.appendChild(tr);
+            });
+        })
+    });
+  </script>
+</head>
+
+<body>
+<table>
+  <thead id="thead">
+  <tr>
+    <th id="th" colspan="7">Listagem de Cargos Vencimentos</th>
+  </tr>
+  <tr>
+    <th>Id Vencimento</th>
+    <th>Id Cargo</th>
+    <th>Nome Cargo</th>
+    <th>Id Vencimento</th>
+    <th>Descricao Vencimento</th>
+    <th>Valor Vencimento</th>
+    <th>Tipo Vencimento</th>
+  </tr>
+  </thead>
+  <tbody id="tbody">
+  </tbody>
+</table>
+</body>
+
+</html>

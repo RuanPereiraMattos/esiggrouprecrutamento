@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Esig Group Recrutamento</title>
+    <style>
+        table, tr, th, td{
+            width: 100%;
+            border: 2px solid;
+        }
+    </style>
+    <script>
+        async function pessoas() {
+            try{
+                const response = await fetch("http://localhost:8080/api/v1/pessoa/pessoas");
+                if(!response.ok){
+                    throw new Error("HTTP error! status: ", response.status);
+                }
+                const data = await response.json();
+                console.log(data);
+                return data;
+            }catch(error){
+                console.error("Error fetching data: ", error);
+            }
+        }
+        window.addEventListener("load", function(){
+            const th = document.getElementById("th");
+            /*fetch("http://localhost:8080/time")
+            .then(res=>res.json())
+            .then(data=>{
+                th.innertHTML = "Listagem de Pessoas" + data;
+            })
+            .catch(error=>console.error(error));*/
+            console.log(new Date());
+            
+            //.then(res=>res.json())
+            pessoas()
+            .then(data=>{
+                console.log(data);  
+                let arrayPessoas = data;
+                const tbody = document.getElementById('tbody');
+                const tr = document.createElement('tr');
+                tr.setAttribute("colspan", 11);
+                for (let index = 0; index < data.length; index++) {
+                    const pessoa = array[index];
+                    console.log(pessoa);
+                //}
+                //arrayPessoas.forEach(pessoa => {
+                    //console.log("Pessoa: ", pessoa);
+                    const tdId = document.createElement('td');
+                    const tdNome = document.createElement('td');
+                    const tdCidade = document.createElement('td');
+                    const tdEmail = document.createElement('td');
+                    const tdCep = document.createElement('td');
+                    const tdEndereco = document.createElement('td');
+                    const tdPais = document.createElement('td');
+                    const tdUsuario = document.createElement('td');
+                    const tdTelefone = document.createElement('td');
+                    const tdDataNascimento = document.createElement('td');
+                    const tdCargoId = document.createElement('td');
+                    let id = pessoa.id;
+                    let nome = pessoa.nome;
+                    let cidade = pessoa.cidade;
+                    let email = pessoa.email;
+                    let cep = pessoa.cep;
+                    let endereco = pessoa.endereco;
+                    let pais = pessoa.pais;
+                    let usuario = pessoa.usuario;
+                    let telefone = pessoa.telefone;
+                    let data_nascimento = pessoa.data_nascimento;
+                    let cargo_id = pessoa.cargo_id;
+                    tdId.innerHTML = id;
+                    tdNome.innerHTML = nome;
+                    tdCidade.innerHTML = cidade;
+                    tdEmail.innerHTML = email;
+                    tdCep.innerHTML = cep;
+                    tdEndereco.innerHTML = endereco;
+                    tdPais.innerHTML = pais;
+                    tdUsuario.innerHTML = usuario;
+                    tdTelefone.innerHTML = telefone;
+                    tdDataNascimento.innerHTML = data_nascimento;
+                    tdCargoId.innerHTML = cargo_id;
+                    tr.appendChild(tdId);
+                    tr.appendChild(tdNome);
+                    tr.appendChild(tdCidade);
+                    tr.appendChild(tdEmail);
+                    tr.appendChild(tdCep);
+                    tr.appendChild(tdEndereco);
+                    tr.appendChild(tdPais);
+                    tr.appendChild(tdUsuario);
+                    tr.appendChild(tdTelefone);
+                    tr.appendChild(tdDataNascimento);
+                    tr.appendChild(tdCargoId);
+                    tbody.appendChild(tr);
+                }//);                
+            })
+            .catch(error=>console.error(error));            
+        });
+    </script>
+</head>
+<body>
+<table>
+    <thead id="thead">
+        <tr>
+            <th id="th" colspan="11">Listagem de Pessoas</th>
+        </tr>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Cidade</th>
+            <th>Email</th>
+            <th>CEP</th>
+            <th>Endereço</th>
+            <th>País</th>
+            <th>Usuário</th>
+            <th>Telefone</th>
+            <th>Data Nascimento</th>
+            <th>Cargo Id</th>
+        </tr>
+    </thead>
+    <tbody id="tbody">
+    </tbody>
+</table>
+</body>
+</html>
